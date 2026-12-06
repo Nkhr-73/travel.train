@@ -262,6 +262,7 @@ const busIcon = L.divIcon({
 });
 
 
+
 // -------------------------------------
 // 9. バス運行コントロール
 // -------------------------------------
@@ -272,9 +273,24 @@ let isPlaying = false;
 let elapsedMinutes = 0;
 let previousFrameTime = null;
 
-const DEMO_SPEED = 1; 
-// 1秒で時刻表上の1分進む
+const DEMO_SPEED = 1;
 
+// バスマーカーを準備
+function ensureBusMarker() {
+  if (!map || busMarker) return;
+
+  const firstStop = routes[0].stops[0];
+
+  busMarker = L.marker(
+    [firstStop.lat, firstStop.lng],
+    {
+      icon: busIcon,
+      zIndexOffset: 1000
+    }
+  ).addTo(map);
+
+  busMarker.bindTooltip("白糸線 36系統");
+}
 
 function createBusControls() {
   const mapTop = document.querySelector(".map-top");
@@ -282,41 +298,59 @@ function createBusControls() {
   if (!mapTop) return;
 
   const panel = document.createElement("div");
-
   panel.id = "busDemoControls";
 
   panel.style.cssText = `
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     margin-top: 12px;
-    padding: 12px;
+    padding: 14px;
     background: #f1f5f9;
     border-radius: 12px;
   `;
 
   panel.innerHTML = `
+    <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+      <strong>運行シミュレーター</strong>
+      <span id="busTimeLabel" style="font-size:22px; font-weight:bold;">
+        08:37
+      </span>
+    </div>
+
+    <input
+      id="busTimeSlider"
+      type="range"
+      min="0"
+      max="28"
+      step="0.1"
+      value="0"
+      style="width:100%; cursor:pointer;"
+    >
+
+    <div style="width:100%; display:flex; justify-content:space-between; font-size:12px; color:#64748b;">
+      <span>08:37</span>
+      <span>09:05</span>
+    </div>
+
     <button id="busPlay" type="button">▶ 再生</button>
     <button id="busPause" type="button">Ⅱ 一時停止</button>
     <button id="busReset" type="button">↺ リセット</button>
-    <span id="busStatus" style="
-      font-size: 13px;
-      color: #334155;
-      font-weight: 600;
-    ">
+
+    <span id="busStatus" style="font-size:13px; color:#334155; font-weight:600;">
       試運転待機中
     </span>
   `;
 
   const buttonStyle = `
-    border: none;
-    border-radius: 8px;
-    padding: 9px 13px;
-    background: #1e293b;
-    color: white;
-    cursor: pointer;
-    font-size: 13px;
+    border:none;
+    border-radius:8px;
+    padding:9px 13px;
+    background:#1e293b;
+    color:white;
+    cursor:pointer;
+    font-size:13px;
   `;
 
   panel.querySelectorAll("button").forEach(button => {
@@ -333,7 +367,28 @@ function createBusControls() {
 
   document.getElementById("busReset")
     .addEventListener("click", resetBus);
+
+  // スライダー操作
+  document.getElementById("busTimeSlider")
+    .addEventListener("input", event => {
+      pauseBus();
+
+      elapsedMinutes = Number(event.target.value);
+
+      updateBusAtElapsed();
+      syncTimeSlider();
+
+      const totalMinutes =
+        timetableMinutes[timetableMinutes.length - 1] -
+        timetableMinutes[0];
+
+      updateBusStatus(
+        elapsedMinutes,
+        elapsedMinutes >= totalMinutes
+      );
+    });
 }
+
 
 
 // -------------------------------------
@@ -408,6 +463,40 @@ function updateBusStatus(minutes, arrived = false) {
 
   status.textContent =
     `${currentTime} ｜ 次の停留所：${nextStop.name}`;
+}
+
+
+// -------------------------------------
+// スライダーとバス位置の同期
+// -------------------------------------
+
+function syncTimeSlider() {
+  const slider = document.getElementById("busTimeSlider");
+  const label = document.getElementById("busTimeLabel");
+
+  if (slider) {
+    slider.value = elapsedMinutes;
+  }
+
+  if (label) {
+    label.textContent = formatDemoTime(elapsedMinutes);
+  }
+}
+
+// 指定時刻のバス位置を反映
+function updateBusAtElapsed() {
+  ensureBusMarker();
+
+  const position = getBusPosition(
+    timetableMinutes[0] + elapsedMinutes
+  );
+
+  if (position && busMarker) {
+    busMarker.setLatLng([
+      position.lat,
+      position.lng
+    ]);
+  }
 }
 
 
