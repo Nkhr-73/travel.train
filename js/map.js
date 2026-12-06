@@ -337,6 +337,78 @@ function getTripPosition(trip, currentTime) {
   return null;
 }
 
+// -------------------------------------
+// バス個別の運行情報
+// -------------------------------------
+
+function createBusPopupHTML(trip, position) {
+  const stops = routes[0].stops;
+
+  let currentLocation = "";
+  let nextStop = "";
+
+  if (position.arrived) {
+    currentLocation = "終点に到着";
+    nextStop = "なし";
+
+  } else if (position.currentStopIndex !== null &&
+             position.currentStopIndex !== undefined) {
+
+    const index = position.currentStopIndex;
+
+    currentLocation = `停車中：${stops[index].name}`;
+    nextStop = stops[index + 1]
+      ? stops[index + 1].name
+      : "なし";
+
+  } else {
+    currentLocation = "停留所間を走行中";
+
+    nextStop = stops[position.nextStopIndex]
+      ? stops[position.nextStopIndex].name
+      : "なし";
+  }
+
+  const statusText = position.arrived
+    ? "到着済み"
+    : "運行中";
+
+  return `
+    <div style="min-width:190px; line-height:1.8;">
+      <strong style="font-size:16px;">
+        🚌 白糸線 36系統
+      </strong>
+
+      <hr>
+
+      <div>
+        <span style="color:#64748b;">発車時刻</span><br>
+        <strong>${trip.departure}</strong>
+      </div>
+
+      <div>
+        <span style="color:#64748b;">行き先</span><br>
+        <strong>${trip.destination}</strong>
+      </div>
+
+      <div>
+        <span style="color:#64748b;">運行状態</span><br>
+        <strong>${statusText}</strong>
+      </div>
+
+      <div>
+        <span style="color:#64748b;">現在地</span><br>
+        ${currentLocation}
+      </div>
+
+      <div>
+        <span style="color:#64748b;">次の停留所</span><br>
+        <strong>${nextStop}</strong>
+      </div>
+    </div>
+  `;
+}
+
 // バスマーカーを作成・更新
 function updateAllBuses() {
   if (!map) return;
@@ -357,26 +429,34 @@ function updateAllBuses() {
     }
 
     // マーカーがなければ新規作成
-    if (!marker) {
-      marker = L.marker(
-        [position.lat, position.lng],
-        {
-          icon: busIcon,
-          zIndexOffset: 1000
-        }
-      );
-
-      marker.bindTooltip(
-        `白糸線 ${trip.departure}発`
-      );
-
-      busMarkers.set(trip.id, marker);
+  if (!marker) {
+  marker = L.marker(
+    [position.lat, position.lng],
+    {
+      icon: busIcon,
+      zIndexOffset: 1000
     }
+  );
+
+  marker.bindTooltip(
+    `白糸線 ${trip.departure}発`
+  );
+
+  // クリック時に個別情報を表示
+  marker.bindPopup("");
+
+  busMarkers.set(trip.id, marker);
+}
 
     marker.setLatLng([
       position.lat,
       position.lng
     ]);
+　　// 最新の運行情報に更新
+　　marker.setPopupContent(
+ 　 createBusPopupHTML(trip, position)
+　);
+    
 
     if (!map.hasLayer(marker)) {
       marker.addTo(map);
