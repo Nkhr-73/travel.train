@@ -248,15 +248,36 @@ function getCurrentTime() {
 }
 
 // 方向に応じた停留所順を取得
-function getTripStops(trip) {
-  const downStops = routes[0].stops;
 
-  if (trip.direction === "上り") {
-    return [...downStops].reverse();
+function getTripStops(trip) {
+  const route = routes.find(
+    route => route.id === trip.routeId
+  );
+
+  if (!route) {
+    throw new Error(`路線が見つかりません: ${trip.routeId}`);
   }
 
-  return downStops;
+  // 白糸線の上りだけは従来どおり逆順
+  if (
+    trip.routeId === "shiraito" &&
+    trip.direction === "上り"
+  ) {
+    return [...route.stops].reverse();
+  }
+
+  // 深江線はroutes.jsonに登録した順番を使用
+  return route.stops;
 }
+
+function getTripRouteName(trip) {
+  const route = routes.find(
+    route => route.id === trip.routeId
+  );
+
+  return route ? route.name : "不明な路線";
+}
+
 
 // バスの位置を計算
 function getTripPosition(trip, currentTime) {
