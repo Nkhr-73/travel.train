@@ -120,7 +120,60 @@
     }
   ]
 },
-
+"shiraito_36i_up": {
+  "name": "白糸線（36I系統・産業団地経由）",
+  "direction": "上り",
+  "serviceDays": ["weekday"],
+  "trips": [
+    {
+      "id": "shiraito-36i-up-1712",
+      "departure": "17:12",
+      "destination": "前原駅南口",
+      "direction": "上り",
+      "stopTimes": [ "17:12", "17:13", "17:18","17:20", "17:21","17:22",null,"17:23","17:25","17:26",null,null,null,null,"17:29","17:30",
+        "17:31","17:31","17:34","17:36","17:37","17:38"
+      ]
+    },
+    {
+      "id": "shiraito-36i-up-1825",
+      "departure": "18:25",
+      "destination": "前原駅南口",
+      "direction": "上り",
+      "stopTimes": [null,null,null,"18:25","18:26","18:27",null,"18:28","18:30","18:31",null,null,null,null,"18:34","18:35","18:36","18:36","18:39","18:41","18:42","18:43"
+      ]
+    },
+    {
+      "id": "shiraito-36i-up-1909",
+      "departure": "19:09",
+      "destination": "前原駅南口",
+      "direction": "上り",
+      "stopTimes": [
+        null,
+        null,
+        null,
+        "19:09",
+        "19:10",
+        "19:11",
+        null,
+        "19:12",
+        "19:14",
+        "19:15",
+        null,
+        null,
+        null,
+        null,
+        "19:18",
+        "19:19",
+        "19:20",
+        "19:20",
+        "19:23",
+        "19:25",
+        "19:26",
+        "19:27"
+      ]
+    }
+  ]
+}
   
     "fukae_inner": {
       "name": "深江線（波呂経由）",
