@@ -484,8 +484,73 @@
     "keya_04",
     "fukae_01"
   ]
+},
+    "funakoshi": {
+  "id": "funakoshi",
+  "name": "船越線（下り）",
+  "color": "#9333ea",
+  "stops": [
+    "fukae_01",
+    "keya_04",
+    "keya_05",
+    "keya_06",
+    "keya_07",
+    "funakoshi_06",
+    "funakoshi_07",
+    "funakoshi_08",
+    "funakoshi_09",
+    "funakoshi_10",
+    "funakoshi_11",
+    "funakoshi_12",
+    "funakoshi_13",
+    "funakoshi_14",
+    "funakoshi_15",
+    "funakoshi_16",
+    "funakoshi_17",
+    "funakoshi_18",
+    "funakoshi_19",
+    "funakoshi_20",
+    "funakoshi_21",
+    "funakoshi_22",
+    "funakoshi_23",
+    "funakoshi_24",
+    "funakoshi_25",
+    "funakoshi_26"
+  ]
+},
+"funakoshi_up": {
+  "id": "funakoshi_up",
+  "name": "船越線（上り）",
+  "color": "#9333ea",
+  "stops": [
+    "funakoshi_26",
+    "funakoshi_25",
+    "funakoshi_24",
+    "funakoshi_23",
+    "funakoshi_22",
+    "funakoshi_21",
+    "funakoshi_20",
+    "funakoshi_19",
+    "funakoshi_18",
+    "funakoshi_17",
+    "funakoshi_16",
+    "funakoshi_15",
+    "funakoshi_14",
+    "funakoshi_13",
+    "funakoshi_12",
+    "funakoshi_11",
+    "funakoshi_10",
+    "funakoshi_09",
+    "funakoshi_08",
+    "funakoshi_07",
+    "funakoshi_06",
+    "keya_07",
+    "keya_06",
+    "keya_05",
+    "keya_04",
+    "fukae_01"
+  ]
 }
-
 
   }
 }
