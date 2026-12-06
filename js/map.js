@@ -378,9 +378,12 @@ function createBusControls() {
   document.getElementById("busPause")
     .addEventListener("click", pauseBus);
 
-  document.getElementById("busReset")
-    .addEventListener("click", resetBus);
-
+　// 再生速度の変更
+　document.getElementById("busSpeed")
+  .addEventListener("change", event => {
+    playbackSpeed = Number(event.target.value);
+  });
+  
   // スライダー操作
   document.getElementById("busTimeSlider")
     .addEventListener("input", event => {
@@ -529,7 +532,7 @@ function animateBus(now) {
 
   previousFrameTime = now;
 
-  elapsedMinutes += deltaSeconds * DEMO_SPEED;
+  elapsedMinutes += deltaSeconds * playbackSpeed;
   syncTimeSlider();
 
   const totalMinutes =
