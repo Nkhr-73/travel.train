@@ -280,6 +280,7 @@ function getTripRouteName(trip) {
 
 
 // バスの位置を計算
+
 function getTripPosition(trip, currentTime) {
   const stops = getTripStops(trip);
 
@@ -313,33 +314,82 @@ function getTripPosition(trip, currentTime) {
     };
   }
 
-  // 停留所間の位置を計算
-  for (let i = firstIndex; i < lastIndex; i++) {
-    const t1 = times[i];
-    const t2 = times[i + 1];
+  // 2地点間のおおよその距離を計算
+  function distance(a, b) {
+    const lat = (a.lat + b.lat) / 2 * Math.PI / 180;
 
-    if (t1 === null || t2 === null) continue;
+    const dx = (b.lng - a.lng) * 111320 * Math.cos(lat);
+    const dy = (b.lat - a.lat) * 111320;
 
-    if (currentTime >= t1 && currentTime <= t2) {
-      const duration = t2 - t1;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
 
-      const progress = duration === 0
-        ? 1
-        : (currentTime - t1) / duration;
+  // 時刻が設定された停留所同士を探す
+  for (let k = 0; k < validIndices.length - 1; k++) {
+    const startIndex = validIndices[k];
+    const endIndex = validIndices[k + 1];
 
-      const start = stops[i];
-      const end = stops[i + 1];
+    const t1 = times[startIndex];
+    const t2 = times[endIndex];
 
-      return {
-        lat: start.lat + (end.lat - start.lat) * progress,
-        lng: start.lng + (end.lng - start.lng) * progress,
-        arrived: false,
-        nextStopIndex: i + 1,
-        currentStopIndex:
-          currentTime === t1 ? i :
-          currentTime === t2 ? i + 1 :
-          null
-      };
+    if (currentTime < t1 || currentTime > t2) {
+      continue;
+    }
+
+    const duration = t2 - t1;
+
+    const progress = duration === 0
+      ? 1
+      : (currentTime - t1) / duration;
+
+    // 区間内の全停留所を含めた距離を計算
+    const distances = [];
+    let totalDistance = 0;
+
+    for (let i = startIndex; i < endIndex; i++) {
+      const d = distance(stops[i], stops[i + 1]);
+      distances.push(d);
+      totalDistance += d;
+    }
+
+    // 移動距離に応じた現在位置
+    const targetDistance = totalDistance * progress;
+
+    let passedDistance = 0;
+
+    for (let i = startIndex; i < endIndex; i++) {
+      const segmentDistance = distances[i - startIndex];
+
+      if (
+        targetDistance <= passedDistance + segmentDistance ||
+        i === endIndex - 1
+      ) {
+        const segmentProgress = segmentDistance === 0
+          ? 1
+          : Math.max(
+              0,
+              Math.min(
+                1,
+                (targetDistance - passedDistance) / segmentDistance
+              )
+            );
+
+        const start = stops[i];
+        const end = stops[i + 1];
+
+        return {
+          lat: start.lat + (end.lat - start.lat) * segmentProgress,
+          lng: start.lng + (end.lng - start.lng) * segmentProgress,
+          arrived: false,
+          nextStopIndex: i + 1,
+          currentStopIndex:
+            currentTime === t1 ? startIndex :
+            currentTime === t2 ? endIndex :
+            null
+        };
+      }
+
+      passedDistance += segmentDistance;
     }
   }
 
