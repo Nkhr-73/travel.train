@@ -6,8 +6,6 @@
       "direction": "下り",
       "serviceDays": ["weekday"],
       "trips": [
-        
-,
 "shiraito_36m": {
   "name": "白糸線（36M系統・美咲ヶ丘経由）",
   "direction": "下り",
