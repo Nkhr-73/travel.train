@@ -3,12 +3,12 @@
 
 // =====================================
 // BusMap Itoshima
-// 白糸線マップ
+// Phase 3：バスアニメーション
 // =====================================
 
 
 // -------------------------------------
-// 1. 地図の基本設定
+// 1. 基本設定
 // -------------------------------------
 
 const INITIAL_CENTER = [33.522, 130.190];
@@ -18,43 +18,12 @@ const mapElement = document.getElementById("map");
 const routeListElement = document.getElementById("routeList");
 const resetButton = document.getElementById("resetMap");
 
-
-// 地図のエラーを表示する
-function showMapError(message) {
-  console.error("[BusMap]", message);
-
-  if (mapElement) {
-    mapElement.innerHTML = `
-      <div style="
-        padding: 24px;
-        color: #b91c1c;
-        background: #fee2e2;
-        border-radius: 12px;
-        margin: 16px;
-      ">
-        <strong>地図を読み込めませんでした</strong>
-        <p>${message}</p>
-      </div>
-    `;
-  }
-}
-
-
-// 必要なHTML要素があるか確認
 if (!mapElement) {
-  console.error("HTMLに id='map' が見つかりません。");
+  console.error("map が見つかりません");
 }
 
-if (!routeListElement) {
-  console.error("HTMLに id='routeList' が見つかりません。");
-}
-
-
-// Leafletが読み込まれているか確認
 if (typeof L === "undefined") {
-  showMapError(
-    "Leafletが読み込まれていません。index.htmlのLeaflet JSを確認してください。"
-  );
+  console.error("Leafletが読み込まれていません");
 }
 
 
@@ -69,150 +38,106 @@ const routes = [
     color: "#2563eb",
 
     stops: [
-      {
-        name: "前原駅南口",
-        lat: 33.55661733006474,
-        lng: 130.1992836638313
-      },
-      {
-        name: "南風台入口",
-        lat: 33.550939498223705,
-        lng: 130.1971271606821
-      },
-      {
-        name: "南風台中央",
-        lat: 33.5489434076725,
-        lng: 130.195461992872
-      },
-      {
-        name: "多久",
-        lat: 33.5448246832026,
-        lng: 130.1953942376346
-      },
-      {
-        name: "宮地嶽入口",
-        lat: 33.54158201089864,
-        lng: 130.19154316435052
-      },
-      {
-        name: "野添",
-        lat: 33.53707169586137,
-        lng: 130.18816606931676
-      },
-      {
-        name: "真方",
-        lat: 33.534071865014354,
-        lng: 130.18731720522246
-      },
-      {
-        name: "蛇石",
-        lat: 33.52487851867237,
-        lng: 130.1916897235768
-      },
-      {
-        name: "本区",
-        lat: 33.52121305722921,
-        lng: 130.1909366788102
-      },
-      {
-        name: "八反田",
-        lat: 33.51280823638914,
-        lng: 130.1943375265411
-      },
-      {
-        name: "瀬戸",
-        lat: 33.5133758782694,
-        lng: 130.18395593380146
-      },
-      {
-        name: "長糸支所",
-        lat: 33.51121749363311,
-        lng: 130.19558875937656
-      },
-      {
-        name: "飯原口",
-        lat: 33.50722843846738,
-        lng: 130.1979480930921
-      },
-      {
-        name: "長野（前原）",
-        lat: 33.50220087428183,
-        lng: 130.1980791671831
-      },
-      {
-        name: "別処",
-        lat: 33.49730964844752,
-        lng: 130.19578537059078
-      },
-      {
-        name: "白糸の森",
-        lat: 33.49252745633985,
-        lng: 130.17920449793257
-      },
-      {
-        name: "白糸",
-        lat: 33.488318909011404,
-        lng: 130.17861466452314
-      }
+      { name: "前原駅南口", lat: 33.55661733006474, lng: 130.1992836638313 },
+      { name: "南風台入口", lat: 33.550939498223705, lng: 130.1971271606821 },
+      { name: "南風台中央", lat: 33.5489434076725, lng: 130.195461992872 },
+      { name: "多久", lat: 33.5448246832026, lng: 130.1953942376346 },
+      { name: "宮地嶽入口", lat: 33.54158201089864, lng: 130.19154316435052 },
+      { name: "野添", lat: 33.53707169586137, lng: 0.18816606931676 },
+      { name: "真方", lat: 33.534071865014354, lng: 130.18731720522246 },
+      { name: "蛇石", lat: 33.52487851867237, lng: 130.1916897235768 },
+      { name: "本区", lat: 33.52121305722921, lng: 130.1909366788102 },
+      { name: "八反田", lat: 33.51280823638914, lng: 130.1943375265411 },
+      { name: "瀬戸", lat: 33.5133758782694, lng: 130.18395593380146 },
+      { name: "長糸支所", lat: 33.51121749363311, lng: 130.19558875937656 },
+      { name: "飯原口", lat: 33.50722843846738, lng: 130.1979480930921 },
+      { name: "長野（前原）", lat: 33.50220087428183, lng: 130.1980791671831 },
+      { name: "別処", lat: 33.49730964844752, lng: 130.19578537059078 },
+      { name: "白糸の森", lat: 33.49252745633985, lng: 130.17920449793257 },
+      { name: "白糸", lat: 33.488318909011404, lng: 130.17861466452314 }
     ]
   }
 ];
 
 
 // -------------------------------------
-// 3. 地図を初期化
+// 3. 試運転時刻データ
+// 平日・下り 2便
+// 8:37 前原駅南口発
+// 9:05 白糸着
+// -------------------------------------
+
+const demoTimetable = [
+  "08:37",
+  "08:38",
+  "08:39",
+  "08:41",
+  "08:42",
+  "08:43",
+  "08:44",
+  "08:46",
+  "08:47",
+  "08:49",
+  "08:51",
+  "08:53",
+  "08:54",
+  "08:55",
+  "08:57",
+  "09:03",
+  "09:05"
+];
+
+
+// 時刻を「0時からの分数」に変換
+function timeToMinutes(time) {
+  const [hour, minute] = time.split(":").map(Number);
+  return hour * 60 + minute;
+}
+
+const timetableMinutes = demoTimetable.map(timeToMinutes);
+
+
+// -------------------------------------
+// 4. 地図初期化
 // -------------------------------------
 
 let map = null;
 
 if (typeof L !== "undefined" && mapElement) {
-  try {
-    map = L.map(mapElement, {
-      zoomControl: true,
-      scrollWheelZoom: true
-    });
+  map = L.map(mapElement, {
+    zoomControl: true,
+    scrollWheelZoom: true
+  });
 
-    map.setView(INITIAL_CENTER, INITIAL_ZOOM);
+  map.setView(INITIAL_CENTER, INITIAL_ZOOM);
 
-    // OpenStreetMap
-    L.tileLayer(
-      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-      {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors"
-      }
-    ).addTo(map);
-
-  } catch (error) {
-    showMapError("地図の初期化中にエラーが発生しました。");
-    console.error(error);
-  }
+  L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors"
+    }
+  ).addTo(map);
 }
 
 
 // -------------------------------------
-// 4. 路線の表示管理
+// 5. 路線表示
 // -------------------------------------
 
 const routeLayers = {};
-
-
-// -------------------------------------
-// 5. 路線を地図に追加
-// -------------------------------------
 
 function createRoute(route) {
   if (!map) return;
 
   const layerGroup = L.layerGroup();
 
-  // バス停の座標を路線の線にする
   const coordinates = route.stops.map(stop => [
     stop.lat,
     stop.lng
   ]);
 
-  // 路線の線
+  // 路線
   const line = L.polyline(coordinates, {
     color: route.color,
     weight: 5,
@@ -221,12 +146,9 @@ function createRoute(route) {
     lineJoin: "round"
   });
 
-  line.bindTooltip(route.name);
-
   layerGroup.addLayer(line);
 
-
-  // バス停マーカー
+  // バス停
   route.stops.forEach((stop, index) => {
     const marker = L.circleMarker(
       [stop.lat, stop.lng],
@@ -240,27 +162,19 @@ function createRoute(route) {
     );
 
     marker.bindTooltip(
-      `${index + 1}. ${stop.name}`,
-      {
-        direction: "top",
-        offset: [0, -6]
-      }
+      `${index + 1}. ${stop.name}`
     );
 
     layerGroup.addLayer(marker);
   });
 
-
-  // 路線を保存
   routeLayers[route.id] = layerGroup;
-
-  // 最初は表示
   layerGroup.addTo(map);
 }
 
 
 // -------------------------------------
-// 6. 路線一覧を作成
+// 6. 路線一覧
 // -------------------------------------
 
 function createRouteList() {
@@ -288,59 +202,372 @@ function createRouteList() {
       }
     });
 
-
-    // 路線カラー
     const color = document.createElement("span");
     color.className = "route-color";
     color.style.backgroundColor = route.color;
 
-
-    // 路線名
     const name = document.createElement("span");
     name.className = "route-name";
     name.textContent = route.name;
 
-
-    item.appendChild(checkbox);
-    item.appendChild(color);
-    item.appendChild(name);
-
+    item.append(checkbox, color, name);
     routeListElement.appendChild(item);
   });
 }
 
 
 // -------------------------------------
-// 7. 路線全体が見えるようにする
+// 7. 路線全体を表示
 // -------------------------------------
 
 function fitRouteBounds() {
   if (!map) return;
 
-  const allCoordinates = [];
+  const points = [];
 
   routes.forEach(route => {
     route.stops.forEach(stop => {
-      allCoordinates.push([
-        stop.lat,
-        stop.lng
-      ]);
+      points.push([stop.lat, stop.lng]);
     });
   });
 
-  if (allCoordinates.length === 0) return;
-
-  const bounds = L.latLngBounds(allCoordinates);
-
-  map.fitBounds(bounds, {
-    padding: [40, 40],
-    maxZoom: 14
-  });
+  if (points.length > 0) {
+    map.fitBounds(points, {
+      padding: [40, 40],
+      maxZoom: 14
+    });
+  }
 }
 
 
 // -------------------------------------
-// 8. 初期位置に戻るボタン
+// 8. バスアイコン
+// -------------------------------------
+
+const busIcon = L.divIcon({
+  className: "bus-marker",
+  html: `
+    <div style="
+      font-size: 30px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+    ">🚌</div>
+  `,
+  iconSize: [38, 38],
+  iconAnchor: [19, 19]
+});
+
+
+// -------------------------------------
+// 9. バス運行コントロール
+// -------------------------------------
+
+let busMarker = null;
+let animationFrame = null;
+let isPlaying = false;
+let elapsedMinutes = 0;
+let previousFrameTime = null;
+
+const DEMO_SPEED = 1; 
+// 1秒で時刻表上の1分進む
+
+
+function createBusControls() {
+  const mapTop = document.querySelector(".map-top");
+
+  if (!mapTop) return;
+
+  const panel = document.createElement("div");
+
+  panel.id = "busDemoControls";
+
+  panel.style.cssText = `
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 12px;
+    background: #f1f5f9;
+    border-radius: 12px;
+  `;
+
+  panel.innerHTML = `
+    <button id="busPlay" type="button">▶ 再生</button>
+    <button id="busPause" type="button">Ⅱ 一時停止</button>
+    <button id="busReset" type="button">↺ リセット</button>
+    <span id="busStatus" style="
+      font-size: 13px;
+      color: #334155;
+      font-weight: 600;
+    ">
+      試運転待機中
+    </span>
+  `;
+
+  const buttonStyle = `
+    border: none;
+    border-radius: 8px;
+    padding: 9px 13px;
+    background: #1e293b;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+  `;
+
+  panel.querySelectorAll("button").forEach(button => {
+    button.style.cssText = buttonStyle;
+  });
+
+  mapTop.appendChild(panel);
+
+  document.getElementById("busPlay")
+    .addEventListener("click", startBus);
+
+  document.getElementById("busPause")
+    .addEventListener("click", pauseBus);
+
+  document.getElementById("busReset")
+    .addEventListener("click", resetBus);
+}
+
+
+// -------------------------------------
+// 10. バスの位置を計算
+// -------------------------------------
+
+function getBusPosition(minutes) {
+  const stops = routes[0].stops;
+
+  for (let i = 0; i < timetableMinutes.length - 1; i++) {
+    const startTime = timetableMinutes[i];
+    const endTime = timetableMinutes[i + 1];
+
+    if (minutes >= startTime && minutes <= endTime) {
+      const progress =
+        (minutes - startTime) / (endTime - startTime);
+
+      const start = stops[i];
+      const end = stops[i + 1];
+
+      const lat =
+        start.lat + (end.lat - start.lat) * progress;
+
+      const lng =
+        start.lng + (end.lng - start.lng) * progress;
+
+      return {
+        lat,
+        lng,
+        stopIndex: i,
+        nextStopIndex: i + 1
+      };
+    }
+  }
+
+  return null;
+}
+
+
+// -------------------------------------
+// 11. 時刻表示
+// -------------------------------------
+
+function formatDemoTime(minutes) {
+  const total = timeToMinutes("08:37") + minutes;
+
+  const hour = Math.floor(total / 60);
+  const minute = Math.floor(total % 60);
+
+  return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+}
+
+
+function updateBusStatus(minutes, arrived = false) {
+  const status = document.getElementById("busStatus");
+
+  if (!status) return;
+
+  if (arrived) {
+    status.textContent = "9:05 白糸に到着";
+    return;
+  }
+
+  const position = getBusPosition(
+    timetableMinutes[0] + minutes
+  );
+
+  if (!position) return;
+
+  const currentTime = formatDemoTime(minutes);
+  const nextStop = routes[0].stops[position.nextStopIndex];
+
+  status.textContent =
+    `${currentTime} ｜ 次の停留所：${nextStop.name}`;
+}
+
+
+// -------------------------------------
+// 12. バスを動かす
+// -------------------------------------
+
+function animateBus(now) {
+  if (!isPlaying) return;
+
+  if (previousFrameTime === null) {
+    previousFrameTime = now;
+  }
+
+  const deltaSeconds =
+    (now - previousFrameTime) / 1000;
+
+  previousFrameTime = now;
+
+  elapsedMinutes += deltaSeconds * DEMO_SPEED;
+
+  const totalMinutes =
+    timetableMinutes[timetableMinutes.length - 1] -
+    timetableMinutes[0];
+
+  if (elapsedMinutes >= totalMinutes) {
+    elapsedMinutes = totalMinutes;
+
+    const lastStop = routes[0].stops[
+      routes[0].stops.length - 1
+    ];
+
+    busMarker.setLatLng([
+      lastStop.lat,
+      lastStop.lng
+    ]);
+
+    isPlaying = false;
+    animationFrame = null;
+
+    updateBusStatus(elapsedMinutes, true);
+    return;
+  }
+
+  const position = getBusPosition(
+    timetableMinutes[0] + elapsedMinutes
+  );
+
+  if (position) {
+    busMarker.setLatLng([
+      position.lat,
+      position.lng
+    ]);
+
+    updateBusStatus(elapsedMinutes);
+  }
+
+  animationFrame = requestAnimationFrame(animateBus);
+}
+
+
+// -------------------------------------
+// 13. 再生
+// -------------------------------------
+
+function startBus() {
+  if (!map || isPlaying) return;
+
+  const stops = routes[0].stops;
+
+  // バスマーカーがなければ作成
+  if (!busMarker) {
+    busMarker = L.marker(
+      [stops[0].lat, stops[0].lng],
+      {
+        icon: busIcon,
+        zIndexOffset: 1000
+      }
+    ).addTo(map);
+
+    busMarker.bindTooltip("白糸線 36系統");
+  }
+
+  const totalMinutes =
+    timetableMinutes[timetableMinutes.length - 1] -
+    timetableMinutes[0];
+
+  if (elapsedMinutes >= totalMinutes) {
+    elapsedMinutes = 0;
+  }
+
+  const position = getBusPosition(
+    timetableMinutes[0] + elapsedMinutes
+  );
+
+  if (position) {
+    busMarker.setLatLng([
+      position.lat,
+      position.lng
+    ]);
+  }
+
+  isPlaying = true;
+  previousFrameTime = null;
+
+  animationFrame = requestAnimationFrame(animateBus);
+}
+
+
+// -------------------------------------
+// 14. 一時停止
+// -------------------------------------
+
+function pauseBus() {
+  isPlaying = false;
+
+  if (animationFrame !== null) {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = null;
+  }
+
+  previousFrameTime = null;
+
+  const status = document.getElementById("busStatus");
+
+  if (status) {
+    status.textContent =
+      `${formatDemoTime(elapsedMinutes)} ｜ 一時停止中`;
+  }
+}
+
+
+// -------------------------------------
+// 15. リセット
+// -------------------------------------
+
+function resetBus() {
+  pauseBus();
+
+  elapsedMinutes = 0;
+
+  const firstStop = routes[0].stops[0];
+
+  if (busMarker) {
+    busMarker.setLatLng([
+      firstStop.lat,
+      firstStop.lng
+    ]);
+  }
+
+  const status = document.getElementById("busStatus");
+
+  if (status) {
+    status.textContent = "試運転待機中 ｜ 8:37発";
+  }
+}
+
+
+// -------------------------------------
+// 16. 初期位置に戻る
 // -------------------------------------
 
 if (resetButton) {
@@ -351,48 +578,38 @@ if (resetButton) {
 
 
 // -------------------------------------
-// 9. 地図サイズの調整
+// 17. 地図サイズ調整
 // -------------------------------------
 
 function refreshMapSize() {
-  if (!map) return;
-
-  map.invalidateSize({
-    pan: false
-  });
-}
-
-
-// 地図を描画したあとにサイズを再計算
-if (map) {
-  requestAnimationFrame(() => {
-    refreshMapSize();
-    fitRouteBounds();
-  });
-
-  // ウィンドウサイズ変更に対応
-  window.addEventListener("resize", refreshMapSize);
-
-  // 地図エリア自体のサイズ変更にも対応
-  if (typeof ResizeObserver !== "undefined") {
-    const mapResizeObserver = new ResizeObserver(() => {
-      refreshMapSize();
+  if (map) {
+    map.invalidateSize({
+      pan: false
     });
-
-    mapResizeObserver.observe(mapElement);
   }
 }
 
 
 // -------------------------------------
-// 10. 初期化
+// 18. 初期化
 // -------------------------------------
 
 if (map) {
   routes.forEach(createRoute);
+
   createRouteList();
 
-  console.log("BusMap Itoshima: 地図を初期化しました");
+  createBusControls();
+
+  requestAnimationFrame(() => {
+    refreshMapSize();
+    fitRouteBounds();
+  });
+
+  window.addEventListener("resize", refreshMapSize);
+
+  console.log("BusMap Itoshima 起動");
   console.log("登録路線数:", routes.length);
   console.log("白糸線バス停数:", routes[0].stops.length);
+  console.log("試運転：平日8:37発");
 }
