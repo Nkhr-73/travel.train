@@ -273,7 +273,8 @@ let isPlaying = false;
 let elapsedMinutes = 0;
 let previousFrameTime = null;
 
-const DEMO_SPEED = 1;
+// 再生速度
+let playbackSpeed = 1;
 
 // バスマーカーを準備
 function ensureBusMarker() {
@@ -336,7 +337,19 @@ function createBusControls() {
 
     <button id="busPlay" type="button">▶ 再生</button>
     <button id="busPause" type="button">Ⅱ 一時停止</button>
-    <button id="busReset" type="button">↺ リセット</button>
+    <button id="busReset" type="button">↺ リセット</button
+    <select id="busSpeed" style="
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px;
+  background: white;
+  color: #1e293b;
+  cursor: pointer;
+">
+  <option value="1">1倍速</option>
+  <option value="5">5倍速</option>
+  <option value="10">10倍速</option>
+</select>
 
     <span id="busStatus" style="font-size:13px; color:#334155; font-weight:600;">
       試運転待機中
