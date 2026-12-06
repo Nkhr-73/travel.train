@@ -865,3 +865,5 @@ async function initializeApp() {
     console.error("初期化エラー:", error);
   }
 }
+
+initializeApp();
