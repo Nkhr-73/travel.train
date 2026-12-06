@@ -449,7 +449,7 @@ function updateAllBuses() {
       );
 
       marker.bindTooltip(
-        `白糸線 36系統 ${trip.direction} ${trip.departure}発`
+        `${getTripRouteName(trip)} ${trip.direction} ${trip.departure}発`
       );
 
       // クリック時に個別情報を表示
