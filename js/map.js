@@ -283,11 +283,69 @@ function getTripStops(trip) {
 
 // バスの位置を計算
 function getTripPosition(trip, currentTime) {
-  const stops = routes[0].stops;
+  const stops = getTripStops(trip);
+
   const times = trip.stopTimes.map(time =>
     time === null ? null : timeToMinutes(time)
   );
 
+  const validIndices = times
+    .map((time, index) => time === null ? -1 : index)
+    .filter(index => index >= 0);
+
+  if (validIndices.length === 0) return null;
+
+  const firstIndex = validIndices[0];
+  const lastIndex = validIndices[validIndices.length - 1];
+
+  const startTime = times[firstIndex];
+  const endTime = times[lastIndex];
+
+  if (currentTime < startTime || currentTime > endTime) {
+    return null;
+  }
+
+  // 終点に到着
+  if (currentTime === endTime) {
+    return {
+      lat: stops[lastIndex].lat,
+      lng: stops[lastIndex].lng,
+      arrived: true,
+      currentStopIndex: lastIndex
+    };
+  }
+
+  for (let i = firstIndex; i < lastIndex; i++) {
+    const t1 = times[i];
+    const t2 = times[i + 1];
+
+    if (t1 === null || t2 === null) continue;
+
+    if (currentTime >= t1 && currentTime <= t2) {
+      const duration = t2 - t1;
+
+      const progress = duration === 0
+        ? 1
+        : (currentTime - t1) / duration;
+
+      const start = stops[i];
+      const end = stops[i + 1];
+
+      return {
+        lat: start.lat + (end.lat - start.lat) * progress,
+        lng: start.lng + (end.lng - start.lng) * progress,
+        arrived: false,
+        nextStopIndex: i + 1,
+        currentStopIndex:
+          currentTime === t1 ? i :
+          currentTime === t2 ? i + 1 :
+          null
+      };
+    }
+  }
+
+  return null;
+}
   const validIndices = times
     .map((time, index) => time === null ? -1 : index)
     .filter(index => index >= 0);
@@ -352,7 +410,7 @@ function getTripPosition(trip, currentTime) {
 // -------------------------------------
 
 function createBusPopupHTML(trip, position) {
-  const stops = routes[0].stops;
+  const stops = getTripStops(trip);
 
   let currentLocation = "";
   let nextStop = "";
@@ -361,9 +419,10 @@ function createBusPopupHTML(trip, position) {
     currentLocation = "終点に到着";
     nextStop = "なし";
 
-  } else if (position.currentStopIndex !== null &&
-             position.currentStopIndex !== undefined) {
-
+  } else if (
+    position.currentStopIndex !== null &&
+    position.currentStopIndex !== undefined
+  ) {
     const index = position.currentStopIndex;
 
     currentLocation = `停車中：${stops[index].name}`;
@@ -386,7 +445,7 @@ function createBusPopupHTML(trip, position) {
   return `
     <div style="min-width:190px; line-height:1.8;">
       <strong style="font-size:16px;">
-        🚌 白糸線 36系統
+        🚌 白糸線 36系統（${trip.direction}）
       </strong>
 
       <hr>
