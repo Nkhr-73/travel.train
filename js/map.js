@@ -660,22 +660,50 @@ function refreshMapSize() {
 // 18. 初期化
 // -------------------------------------
 
-if (map) {
-  routes.forEach(createRoute);
+async function initializeApp() {
+  try {
+    // 時刻表JSONを読み込む
+    const response = await fetch("./data/timetables.json");
 
-  createRouteList();
+    if (!response.ok) {
+      throw new Error("時刻表データを読み込めません");
+    }
 
-  createBusControls();
+    const data = await response.json();
 
-  requestAnimationFrame(() => {
-    refreshMapSize();
-    fitRouteBounds();
-  });
+    const trip = data.routes.shiraito.trips.find(
+      trip => trip.id === "shiraito-down-0837"
+    );
 
-  window.addEventListener("resize", refreshMapSize);
+    if (!trip) {
+      throw new Error("対象便が見つかりません");
+    }
 
-  console.log("BusMap Itoshima 起動");
-  console.log("登録路線数:", routes.length);
-  console.log("白糸線バス停数:", routes[0].stops.length);
-  console.log("試運転：平日8:37発");
+    timetableMinutes = trip.stopTimes.map(timeToMinutes);
+
+    // アプリ初期化
+    if (map) {
+      routes.forEach(createRoute);
+
+      createRouteList();
+
+      createBusControls();
+
+      requestAnimationFrame(() => {
+        refreshMapSize();
+        fitRouteBounds();
+      });
+
+      window.addEventListener("resize", refreshMapSize);
+
+      console.log("BusMap Itoshima 起動");
+      console.log("時刻表JSON読み込み成功");
+      console.log("白糸線バス停数:", routes[0].stops.length);
+    }
+
+  } catch (error) {
+    console.error("初期化エラー:", error);
+  }
 }
+
+initializeApp();
