@@ -517,6 +517,7 @@ function animateBus(now) {
   previousFrameTime = now;
 
   elapsedMinutes += deltaSeconds * DEMO_SPEED;
+  syncTimeSlider();
 
   const totalMinutes =
     timetableMinutes[timetableMinutes.length - 1] -
@@ -537,6 +538,7 @@ function animateBus(now) {
     isPlaying = false;
     animationFrame = null;
 
+    syncTimeSlider();
     updateBusStatus(elapsedMinutes, true);
     return;
   }
@@ -617,6 +619,7 @@ function resetBus() {
   pauseBus();
 
   elapsedMinutes = 0;
+  syncTimeSlider();
 
   const firstStop = routes[0].stops[0];
 
