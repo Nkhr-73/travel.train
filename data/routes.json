@@ -25,6 +25,37 @@
         "shiraito_17"
       ]
     },
+    
+"shiraito_36i_up": {
+  "id": "shiraito_36i_up",
+  "name": "白糸線（36I系統・産業団地経由・上り）",
+  "color": "#2563eb",
+  "stops": [
+    "shiraito_17",
+    "shiraito_16",
+    "shiraito_15",
+    "shiraito_14",
+    "shiraito_13",
+    "shiraito_12",
+    "shiraito_11",
+    "shiraito_10",
+    "shiraito_09",
+    "shiraito_08",
+    "shiraito_07",
+    "shiraito_06",
+    "shiraito_05",
+    "shiraito_04",
+    "sangyo_03",
+    "sangyo_02",
+    "sangyo_04",
+    "sangyo_05",
+    "sangyo_01",
+    "shiraito_03",
+    "shiraito_02",
+    "shiraito_01"
+  ]
+},
+
     "fukae_inner": {
       "id": "fukae_inner",
       "name": "深江線（内回り）",
