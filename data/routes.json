@@ -289,6 +289,28 @@
     "raizan_02",
     "raizan_01",
     "shiraito_01"
+  ] 
+    },
+"raizan_35_up": {
+  "id": "raizan_35_up",
+  "name": "雷山線（35系統・上り）",
+  "color": "#0d9488",
+  "stops": [
+    "raizan_26",
+    "raizan_25",
+    "raizan_24",
+    "raizan_23",
+    "raizan_22",
+    "raizan_21",
+    "raizan_20",
+    "raizan_19",
+    "raizan_18",
+    "raizan_07",
+    "raizan_30",
+    "raizan_31",
+    "raizan_32",
+    "raizan_01",
+    "shiraito_01"
   ]
 }
 
