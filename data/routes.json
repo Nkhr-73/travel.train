@@ -112,6 +112,36 @@
     "shiraito_02",
     "shiraito_01"
   ]
+},
+    ,
+"shiraito_36m": {
+  "id": "shiraito_36m",
+  "name": "白糸線（36M系統・美咲ヶ丘経由）",
+  "color": "#2563eb",
+  "stops": [
+    "shiraito_01",
+    "shiraito_02",
+    "shiraito_03",
+    "misaki_01",
+    "misaki_02",
+    "misaki_03",
+    "misaki_02",
+    "misaki_01",
+    "shiraito_04",
+    "shiraito_05",
+    "shiraito_06",
+    "shiraito_07",
+    "shiraito_08",
+    "shiraito_09",
+    "shiraito_10",
+    "shiraito_11",
+    "shiraito_12",
+    "shiraito_13",
+    "shiraito_14",
+    "shiraito_15",
+    "shiraito_16",
+    "shiraito_17"
+  ]
 }
   }
 }
