@@ -798,21 +798,31 @@ async function initializeApp() {
     // 3. 時刻表データの取得
     // -------------------------------------
 
-    const data = timetableData;
+   
+const data = timetableData;
 
-    const downTrips = data.routes.shiraito.trips || [];
-    const upTrips = data.routes.shiraito.upTrips || [];
+trips = [];
 
-    trips = [
-      ...downTrips.map(trip => ({
-        ...trip,
-        direction: "下り"
-      })),
-      ...upTrips.map(trip => ({
-        ...trip,
-        direction: "上り"
-      }))
-    ];
+Object.entries(data.routes).forEach(([routeId, routeData]) => {
+  const downTrips = routeData.trips || [];
+  const upTrips = routeData.upTrips || [];
+
+  downTrips.forEach(trip => {
+    trips.push({
+      ...trip,
+      routeId,
+      direction: trip.direction || routeData.direction || "下り"
+    });
+  });
+
+  upTrips.forEach(trip => {
+    trips.push({
+      ...trip,
+      routeId,
+      direction: trip.direction || "上り"
+    });
+  });
+});
 
     if (!trips || trips.length === 0) {
       throw new Error("時刻表データがありません");
