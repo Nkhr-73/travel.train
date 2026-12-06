@@ -791,6 +791,7 @@ function refreshMapSize() {
 }
 
 
+
 // -------------------------------------
 // 18. 初期化
 // -------------------------------------
@@ -805,7 +806,21 @@ async function initializeApp() {
 
     const data = await response.json();
 
-    trips = data.routes.shiraito.trips;
+    // 下り・上りの便を取得
+    const downTrips = data.routes.shiraito.trips || [];
+    const upTrips = data.routes.shiraito.upTrips || [];
+
+    // 両方向の便を統合
+    trips = [
+      ...downTrips.map(trip => ({
+        ...trip,
+        direction: "下り"
+      })),
+      ...upTrips.map(trip => ({
+        ...trip,
+        direction: "上り"
+      }))
+    ];
 
     if (!trips || trips.length === 0) {
       throw new Error("時刻表データがありません");
@@ -813,7 +828,9 @@ async function initializeApp() {
 
     // 各便の時刻表を確認
     trips.forEach(trip => {
-      if (trip.stopTimes.length !== routes[0].stops.length) {
+      const stops = getTripStops(trip);
+
+      if (trip.stopTimes.length !== stops.length) {
         throw new Error(
           `${trip.id} の停留所数が一致しません`
         );
@@ -856,6 +873,8 @@ async function initializeApp() {
 
       console.log("BusMap Itoshima 起動");
       console.log("時刻表JSON読み込み成功");
+      console.log("下り便数:", downTrips.length);
+      console.log("上り便数:", upTrips.length);
       console.log("登録便数:", trips.length);
       console.log("運行開始:", formatDemoTime(simulationStart));
       console.log("運行終了:", formatDemoTime(simulationEnd));
@@ -864,6 +883,10 @@ async function initializeApp() {
   } catch (error) {
     console.error("初期化エラー:", error);
   }
+}
+
+initializeApp();
+
 }
 
 initializeApp();
