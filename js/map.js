@@ -767,6 +767,8 @@ async function initializeApp() {
     const stopsData = await stopsResponse.json();
     const routesData = await routesResponse.json();
     const timetableData = await timetableResponse.json();
+    console.log("時刻表の路線一覧:", Object.keys(timetableData.routes));
+    console.log("深江線データ:", timetableData.routes.fukae_inner); 
 
     // -------------------------------------
     // 2. 路線データの組み立て
