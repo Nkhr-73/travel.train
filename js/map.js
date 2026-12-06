@@ -269,6 +269,16 @@ let playbackSpeed = 1;
 // 現在のシミュレーション時刻
 function getCurrentTime() {
   return simulationStart + elapsedMinutes;
+
+// 方向に応じた停留所順を取得
+function getTripStops(trip) {
+  const downStops = routes[0].stops;
+
+  if (trip.direction === "上り") {
+    return [...downStops].reverse();
+  }
+
+  return downStops;
 }
 
 // バスの位置を計算
