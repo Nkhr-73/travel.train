@@ -92,6 +92,26 @@
         "fukae_02",
         "fukae_01"
       ]
-    }
+    },
+"sangyo_danchi": {
+  "id": "sangyo_danchi",
+  "name": "産業団地線",
+  "color": "#a855f7",
+  "stops": [
+    "shiraito_01",
+    "shiraito_02",
+    "shiraito_03",
+    "sangyo_01",
+    "sangyo_02",
+    "sangyo_03",
+    "sangyo_02",
+    "sangyo_04",
+    "sangyo_05",
+    "sangyo_01",
+    "shiraito_03",
+    "shiraito_02",
+    "shiraito_01"
+  ]
+}
   }
 }
