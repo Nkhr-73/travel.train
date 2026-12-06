@@ -363,9 +363,10 @@
     "shiraito_01"
   ]
     },
+
 "keya": {
   "id": "keya",
-  "name": "芥屋線",
+  "name": "芥屋線（通常経由）",
   "color": "#16a085",
   "stops": [
     "fukae_01",
@@ -376,6 +377,29 @@
     "keya_01",
     "keya_02",
     "keya_03",
+    "keya_11",
+    "keya_12",
+    "keya_13",
+    "keya_14",
+    "keya_15",
+    "keya_16",
+    "keya_17",
+    "keya_18",
+    "keya_19",
+    "keya_20",
+    "keya_21",
+    "keya_22",
+    "keya_23",
+    "keya_24",
+    "keya_25"
+  ]
+},
+"keya_doumoku": {
+  "id": "keya_doumoku",
+  "name": "芥屋線（道目木経由）",
+  "color": "#0d9488",
+  "stops": [
+    "fukae_01",
     "keya_04",
     "keya_05",
     "keya_06",
