@@ -255,9 +255,11 @@ const busIcon = L.divIcon({
 
 
 
-// -------------------------------------
-// 9. 複数バス運行コントロール
-// -------------------------------------
+
+
+ // -------------------------------------
+ // 9. 複数バス運行コントロール
+ // -------------------------------------
 
 const busMarkers = new Map();
 
@@ -269,6 +271,7 @@ let playbackSpeed = 1;
 // 現在のシミュレーション時刻
 function getCurrentTime() {
   return simulationStart + elapsedMinutes;
+}
 
 // 方向に応じた停留所順を取得
 function getTripStops(trip) {
@@ -315,6 +318,7 @@ function getTripPosition(trip, currentTime) {
     };
   }
 
+  // 停留所間の位置を計算
   for (let i = firstIndex; i < lastIndex; i++) {
     const t1 = times[i];
     const t2 = times[i + 1];
@@ -341,64 +345,6 @@ function getTripPosition(trip, currentTime) {
           currentTime === t2 ? i + 1 :
           null
       };
-    }
-  }
-
-  return null;
-}
-  const validIndices = times
-    .map((time, index) => time === null ? -1 : index)
-    .filter(index => index >= 0);
-
-  if (validIndices.length === 0) return null;
-
-  const firstIndex = validIndices[0];
-  const lastIndex = validIndices[validIndices.length - 1];
-
-  const startTime = times[firstIndex];
-  const endTime = times[lastIndex];
-
-  if (currentTime < startTime || currentTime > endTime) {
-    return null;
-  }
-
-  // 終点に到着
-  if (currentTime === endTime) {
-    return {
-      lat: stops[lastIndex].lat,
-      lng: stops[lastIndex].lng,
-      arrived: true
-    };
-  }
-
-  for (let i = firstIndex; i < lastIndex; i++) {
-    const t1 = times[i];
-    const t2 = times[i + 1];
-
-    if (t1 === null || t2 === null) continue;
-
-    if (currentTime >= t1 && currentTime <= t2) {
-      const duration = t2 - t1;
-
-      const progress = duration === 0
-        ? 1
-        : (currentTime - t1) / duration;
-
-      const start = stops[i];
-      const end = stops[i + 1];
-
-   　 return {
- 　　　 lat: start.lat + (end.lat - start.lat) * progress,
-  　　　lng: start.lng + (end.lng - start.lng) * progress,
- 　　　 arrived: false,
- 　　　 nextStopIndex: i + 1,
-
-  // 停留所に到着・出発した瞬間か判定
-  currentStopIndex:
-    currentTime === t1 ? i :
-    currentTime === t2 ? i + 1 :
-    null
-};
     }
   }
 
@@ -498,34 +444,34 @@ function updateAllBuses() {
     }
 
     // マーカーがなければ新規作成
-  if (!marker) {
-  marker = L.marker(
-    [position.lat, position.lng],
-    {
-      icon: busIcon,
-      zIndexOffset: 1000
+    if (!marker) {
+      marker = L.marker(
+        [position.lat, position.lng],
+        {
+          icon: busIcon,
+          zIndexOffset: 1000
+        }
+      );
+
+      marker.bindTooltip(
+        `白糸線 36系統 ${trip.direction} ${trip.departure}発`
+      );
+
+      // クリック時に個別情報を表示
+      marker.bindPopup("");
+
+      busMarkers.set(trip.id, marker);
     }
-  );
-
-　marker.bindTooltip(
-  `白糸線 36系統 ${trip.direction} ${trip.departure}発`
-　);
-
-  // クリック時に個別情報を表示
-  marker.bindPopup("");
-
-  busMarkers.set(trip.id, marker);
-}
 
     marker.setLatLng([
       position.lat,
       position.lng
     ]);
-　　// 最新の運行情報に更新
-　　marker.setPopupContent(
- 　 createBusPopupHTML(trip, position)
-　);
-    
+
+    // 最新の運行情報に更新
+    marker.setPopupContent(
+      createBusPopupHTML(trip, position)
+    );
 
     if (!map.hasLayer(marker)) {
       marker.addTo(map);
@@ -536,6 +482,7 @@ function updateAllBuses() {
 
   updateBusStatus(currentTime, activeCount);
 }
+
 
 // -------------------------------------
 // 10. 運行コントロール画面
