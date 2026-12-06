@@ -558,6 +558,7 @@ function animateBus(now) {
 }
 
 
+
 // -------------------------------------
 // 13. 再生
 // -------------------------------------
@@ -565,20 +566,7 @@ function animateBus(now) {
 function startBus() {
   if (!map || isPlaying) return;
 
-  const stops = routes[0].stops;
-
-  // バスマーカーがなければ作成
-  if (!busMarker) {
-    busMarker = L.marker(
-      [stops[0].lat, stops[0].lng],
-      {
-        icon: busIcon,
-        zIndexOffset: 1000
-      }
-    ).addTo(map);
-
-    busMarker.bindTooltip("白糸線 36系統");
-  }
+  ensureBusMarker();
 
   const totalMinutes =
     timetableMinutes[timetableMinutes.length - 1] -
@@ -588,16 +576,8 @@ function startBus() {
     elapsedMinutes = 0;
   }
 
-  const position = getBusPosition(
-    timetableMinutes[0] + elapsedMinutes
-  );
-
-  if (position) {
-    busMarker.setLatLng([
-      position.lat,
-      position.lng
-    ]);
-  }
+  updateBusAtElapsed();
+  syncTimeSlider();
 
   isPlaying = true;
   previousFrameTime = null;
