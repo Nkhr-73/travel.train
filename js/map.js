@@ -386,7 +386,7 @@ function createBusPopupHTML(trip, position) {
   return `
     <div style="min-width:190px; line-height:1.8;">
       <strong style="font-size:16px;">
-        🚌 白糸線 36系統（${trip.direction}）
+       　🚌 ${getTripRouteName(trip)}（${trip.direction}）
       </strong>
 
       <hr>
