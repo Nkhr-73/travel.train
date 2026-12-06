@@ -64,14 +64,28 @@ const routes = [
 // 3. 時刻表データ
 // -------------------------------------
 
-// 時刻表データはJSONから読み込む
-let timetableMinutes = [];
+// JSONから読み込んだ全便を保存
+let trips = [];
 
+// シミュレーション開始・終了時刻
+let simulationStart = 0;
+let simulationEnd = 0;
+
+// シミュレーション経過時間
+let elapsedMinutes = 0;
 
 // 時刻を「0時からの分数」に変換
 function timeToMinutes(time) {
   const [hour, minute] = time.split(":").map(Number);
   return hour * 60 + minute;
+}
+
+// 分数を HH:mm に変換
+function formatDemoTime(minutes) {
+  const hour = Math.floor(minutes / 60);
+  const minute = Math.floor(minutes % 60);
+
+  return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
 }
 
 
