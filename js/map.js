@@ -885,8 +885,15 @@ Object.entries(data.routes).forEach(([routeId, routeData]) => {
       console.log("路線JSON読み込み成功:", routes.length);
       console.log("停留所JSON読み込み成功");
       console.log("時刻表JSON読み込み成功");
-      console.log("下り便数:", downTrips.length);
-      console.log("上り便数:", upTrips.length);
+      console.log(
+       "下り便数:",
+         trips.filter(trip => trip.direction === "下り").length
+        );
+
+    console.log(
+       "上り便数:",
+       trips.filter(trip => trip.direction === "上り").length
+       );
       console.log("登録便数:", trips.length);
       console.log("運行開始:", formatDemoTime(simulationStart));
       console.log("運行終了:", formatDemoTime(simulationEnd));
