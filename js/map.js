@@ -895,6 +895,15 @@ Object.entries(data.routes).forEach(([routeId, routeData]) => {
        trips.filter(trip => trip.direction === "上り").length
        );
       console.log("登録便数:", trips.length);
+      console.log(
+  "深江線の登録便:",
+  trips.filter(trip => trip.routeId.startsWith("fukae"))
+);
+
+console.log(
+  "深江線の便数:",
+  trips.filter(trip => trip.routeId.startsWith("fukae")).length
+);
       console.log("運行開始:", formatDemoTime(simulationStart));
       console.log("運行終了:", formatDemoTime(simulationEnd));
     }
