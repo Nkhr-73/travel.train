@@ -717,21 +717,71 @@ function refreshMapSize() {
 // 18. 初期化
 // -------------------------------------
 
+
 async function initializeApp() {
   try {
-    const response = await fetch("./data/timetables.json");
+    // -------------------------------------
+    // 1. 路線・停留所データの読み込み
+    // -------------------------------------
 
-    if (!response.ok) {
+    const [stopsResponse, routesResponse, timetableResponse] =
+      await Promise.all([
+        fetch("./data/stops.json"),
+        fetch("./data/routes.json"),
+        fetch("./data/timetables.json")
+      ]);
+
+    if (!stopsResponse.ok) {
+      throw new Error("停留所データを読み込めません");
+    }
+
+    if (!routesResponse.ok) {
+      throw new Error("路線データを読み込めません");
+    }
+
+    if (!timetableResponse.ok) {
       throw new Error("時刻表データを読み込めません");
     }
 
-    const data = await response.json();
+    const stopsData = await stopsResponse.json();
+    const routesData = await routesResponse.json();
+    const timetableData = await timetableResponse.json();
 
-    // 下り・上りの便を取得
+    // -------------------------------------
+    // 2. 路線データの組み立て
+    // -------------------------------------
+
+    routes = Object.values(routesData.routes).map(route => ({
+      ...route,
+      stops: route.stops.map(stopId => {
+        const stop = stopsData.stops[stopId];
+
+        if (!stop) {
+          throw new Error(
+            `停留所データが見つかりません: ${stopId}`
+          );
+        }
+
+        return {
+          ...stop,
+          id: stopId
+        };
+      })
+    }));
+
+    if (routes.length === 0) {
+      throw new Error("路線データがありません");
+    }
+
+    // -------------------------------------
+    // 3. 時刻表データの取得
+    // -------------------------------------
+
+    const data = timetableData;
+
     const downTrips = data.routes.shiraito.trips || [];
     const upTrips = data.routes.shiraito.upTrips || [];
 
-    // 両方向の便を統合
     trips = [
       ...downTrips.map(trip => ({
         ...trip,
@@ -747,7 +797,10 @@ async function initializeApp() {
       throw new Error("時刻表データがありません");
     }
 
-    // 各便の時刻表を確認
+    // -------------------------------------
+    // 4. 時刻表の確認
+    // -------------------------------------
+
     trips.forEach(trip => {
       const stops = getTripStops(trip);
 
@@ -758,12 +811,14 @@ async function initializeApp() {
       }
     });
 
-    // シミュレーション開始時刻
+    // -------------------------------------
+    // 5. シミュレーション時刻の計算
+    // -------------------------------------
+
     simulationStart = Math.min(
       ...trips.map(trip => timeToMinutes(trip.departure))
     );
 
-    // シミュレーション終了時刻
     simulationEnd = Math.max(
       ...trips.map(trip => {
         const validTimes = trip.stopTimes
@@ -774,7 +829,10 @@ async function initializeApp() {
       })
     );
 
-    // 地図の初期化
+    // -------------------------------------
+    // 6. 地図の初期化
+    // -------------------------------------
+
     if (map) {
       routes.forEach(createRoute);
 
@@ -793,6 +851,8 @@ async function initializeApp() {
       window.addEventListener("resize", refreshMapSize);
 
       console.log("BusMap Itoshima 起動");
+      console.log("路線JSON読み込み成功:", routes.length);
+      console.log("停留所JSON読み込み成功");
       console.log("時刻表JSON読み込み成功");
       console.log("下り便数:", downTrips.length);
       console.log("上り便数:", upTrips.length);
@@ -805,6 +865,3 @@ async function initializeApp() {
     console.error("初期化エラー:", error);
   }
 }
-
-initializeApp();
-
