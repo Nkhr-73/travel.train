@@ -337,7 +337,7 @@ function createBusControls() {
 
     <button id="busPlay" type="button">▶ 再生</button>
     <button id="busPause" type="button">Ⅱ 一時停止</button>
-    <button id="busReset" type="button">↺ リセット</button
+    <button id="busReset" type="button">↺ リセット</button>
     <select id="busSpeed" style="
   border: 1px solid #cbd5e1;
   border-radius: 8px;
