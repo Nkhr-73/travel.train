@@ -312,7 +312,32 @@
     "raizan_01",
     "shiraito_01"
   ]
-}
+},
+    "sone_34g_down": {
+  "id": "sone_34g_down",
+  "name": "曽根線（34G・有田経由・下り）",
+  "color": "#f59e0b",
+  "stops": [
+    "shiraito_01",
+    "raizan_01",
+    "raizan_02",
+    "raizan_03",
+    "raizan_04",
+    "raizan_05",
+    "raizan_06",
+    "raizan_07",
+    "raizan_08",
+    "raizan_09",
+    "raizan_10",
+    "raizan_11",
+    "raizan_12",
+    "raizan_13",
+    "raizan_14",
+    "raizan_15",
+    "raizan_16",
+    "raizan_17"
+  ]
+},
 
 
   }
