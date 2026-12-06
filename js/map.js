@@ -319,12 +319,18 @@ function getTripPosition(trip, currentTime) {
       const start = stops[i];
       const end = stops[i + 1];
 
-      return {
-        lat: start.lat + (end.lat - start.lat) * progress,
-        lng: start.lng + (end.lng - start.lng) * progress,
-        arrived: false,
-        nextStopIndex: i + 1
-      };
+   　 return {
+ 　　　 lat: start.lat + (end.lat - start.lat) * progress,
+  　　　lng: start.lng + (end.lng - start.lng) * progress,
+ 　　　 arrived: false,
+ 　　　 nextStopIndex: i + 1,
+
+  // 停留所に到着・出発した瞬間か判定
+  currentStopIndex:
+    currentTime === t1 ? i :
+    currentTime === t2 ? i + 1 :
+    null
+};
     }
   }
 
