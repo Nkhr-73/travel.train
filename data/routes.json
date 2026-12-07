@@ -698,6 +698,58 @@
     "keya_04",
     "fukae_01"
   ]
+},
+    "maebarukitabaru": {
+  "id": "maebarukitabaru",
+  "name": "前原北原線（九大学研都市駅行）",
+  "color": "#ea580c",
+  "stops": [
+    "fukae_01",
+    "fukae_02",
+    "maebarukitabaru_01",
+    "iwara_01",
+    "iwara_02",
+    "iwara_03",
+    "iwara_04",
+    "maebarukitabaru_02",
+    "iwara_05",
+    "iwara_06",
+    "maebarukitabaru_03",
+    "maebarukitabaru_04",
+    "maebarukitabaru_05",
+    "maebarukitabaru_06",
+    "maebarukitabaru_07",
+    "maebarukitabaru_08",
+    "maebarukitabaru_09",
+    "maebarukitabaru_10",
+    "maebarukitabaru_11"
+  ]
+},
+"maebarukitabaru_up": {
+  "id": "maebarukitabaru_up",
+  "name": "前原北原線（前原駅行）",
+  "color": "#ea580c",
+  "stops": [
+    "maebarukitabaru_11",
+    "maebarukitabaru_10",
+    "maebarukitabaru_09",
+    "maebarukitabaru_08",
+    "maebarukitabaru_07",
+    "maebarukitabaru_06",
+    "maebarukitabaru_05",
+    "maebarukitabaru_04",
+    "maebarukitabaru_03",
+    "iwara_06",
+    "iwara_05",
+    "maebarukitabaru_02",
+    "iwara_04",
+    "iwara_03",
+    "iwara_02",
+    "iwara_01",
+    "maebarukitabaru_01",
+    "fukae_02",
+    "fukae_01"
+  ]
 }
 
   }
